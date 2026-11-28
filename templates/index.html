@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Beranda — Budget Tracker{% endblock %}
+{% block content %}
+
+<!-- ═══ KARTU KEKAYAAN ═══ -->
+<section class="summary-grid">
+    <div class="card card-gradient summary-card-wide">
+        <div class="summary-label">Total Kekayaan</div>
+        <div class="summary-value" id="sWealth">Rp 0</div>
+        <div class="summary-sub" id="sWealthDetail">Uang: Rp 0 • Aset: Rp 0</div>
+    </div>
+    <div class="card">
+        <div class="summary-label">Pemasukan Bulan Ini</div>
+        <div class="summary-value income" id="sIncome">Rp 0</div>
+    </div>
+    <div class="card">
+        <div class="summary-label">Pengeluaran Bulan Ini</div>
+        <div class="summary-value expense" id="sExpense">Rp 0</div>
+    </div>
+</section>
+
+<!-- ═══ RINGKASAN ANGGARAN ═══ -->
+<section class="section" id="budgetSummarySection">
+    <div class="section-head">
+        <h2>🎯 Anggaran Bulan Ini</h2>
+        <button class="btn-link" id="btnManageBudget">Atur</button>
+    </div>
+    <div class="card" id="budgetSummaryCard">
+        <div class="skeleton skeleton-line w-60"></div>
+        <div class="skeleton skeleton-line w-40"></div>
+    </div>
+</section>
+
+<!-- ═══ AKUN SAYA ═══ -->
+<section class="section">
+    <div class="section-head">
+        <h2>💼 Akun Saya</h2>
+        <a href="/settings#accounts" class="btn-link">Kelola</a>
+    </div>
+    <div class="h-scroll" id="accountsScroll">
+        <div class="account-card skeleton-card"></div>
+        <div class="account-card skeleton-card"></div>
+    </div>
+</section>
+
+<!-- ═══ ANGGARAN PER KATEGORI ═══ -->
+<section class="section" id="budgetListSection">
+    <div class="section-head">
+        <h2>📋 Detail Anggaran</h2>
+        <button class="btn-link" id="btnAddBudget">+ Kategori</button>
+    </div>
+    <div id="budgetList"></div>
+</section>
+
+<!-- ═══ TRANSAKSI TERBARU ═══ -->
+<section class="section">
+    <div class="section-head">
+        <h2>🧾 Transaksi Terbaru</h2>
+        <a href="/transactions" class="btn-link">Lihat Semua</a>
+    </div>
+    <div class="card">
+        <ul class="txn-list" id="recentTxnList">
+            <li class="skeleton skeleton-line"></li>
+            <li class="skeleton skeleton-line"></li>
+            <li class="skeleton skeleton-line"></li>
+        </ul>
+    </div>
+</section>
+
+<!-- ═══ FAB TAMBAH TRANSAKSI ═══ -->
+<button class="fab" id="fabAddTxn" title="Tambah Transaksi">+</button>
+
+{% endblock %}
+{% block scripts %}
+<script>initDashboardPage();</script>
+{% endblock %}

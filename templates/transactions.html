@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Transaksi — Budget Tracker{% endblock %}
+{% block content %}
+
+<!-- ═══ RINGKASAN PERIODE ═══ -->
+<section class="summary-grid">
+    <div class="card">
+        <div class="summary-label">Total Pengeluaran</div>
+        <div class="summary-value expense" id="txExpense">Rp 0</div>
+    </div>
+    <div class="card">
+        <div class="summary-label">Total Pemasukan</div>
+        <div class="summary-value income" id="txIncome">Rp 0</div>
+    </div>
+    <div class="card summary-card-wide">
+        <div class="summary-label">Selisih (Net)</div>
+        <div class="summary-value" id="txNet">Rp 0</div>
+        <div class="summary-sub" id="txCount">0 transaksi</div>
+    </div>
+</section>
+
+<!-- ═══ FILTER PERIODE ═══ -->
+<section class="section">
+    <div class="filter-bar" id="periodFilter">
+        <button class="chip" data-period="7d">7 Hari</button>
+        <button class="chip active" data-period="30d">30 Hari</button>
+        <button class="chip" data-period="this-month">Bulan Ini</button>
+        <button class="chip" data-period="3m">3 Bulan</button>
+        <button class="chip" data-period="custom">Custom</button>
+    </div>
+
+    <div class="form-row hidden" id="customRange" style="margin-bottom:12px">
+        <div class="form-group" style="margin:0">
+            <label class="form-label">Dari</label>
+            <input type="date" class="form-input" id="dateStart">
+        </div>
+        <div class="form-group" style="margin:0">
+            <label class="form-label">Sampai</label>
+            <input type="date" class="form-input" id="dateEnd">
+        </div>
+    </div>
+
+    <!-- Filter tipe -->
+    <div class="filter-bar" id="typeFilter">
+        <button class="chip active" data-type="all">Semua</button>
+        <button class="chip" data-type="expense">Pengeluaran</button>
+        <button class="chip" data-type="income">Pemasukan</button>
+        <button class="chip" data-type="transfer">Transfer</button>
+    </div>
+
+    <!-- Filter kategori -->
+    <div class="form-group" style="margin-bottom:12px">
+        <select class="form-select" id="categoryFilter">
+            <option value="all">Semua Kategori</option>
+        </select>
+    </div>
+</section>
+
+<!-- ═══ DAFTAR TRANSAKSI ═══ -->
+<section class="section">
+    <div class="section-head">
+        <h2>Daftar Transaksi</h2>
+        <button class="btn-link" id="btnAddTxnTop">+ Tambah</button>
+    </div>
+    <div class="card">
+        <ul class="txn-list" id="txnList">
+            <li class="skeleton skeleton-line"></li>
+            <li class="skeleton skeleton-line"></li>
+            <li class="skeleton skeleton-line"></li>
+        </ul>
+    </div>
+</section>
+
+<!-- ═══ FAB TAMBAH TRANSAKSI ═══ -->
+<button class="fab" id="fabAddTxn" title="Tambah Transaksi">+</button>
+
+{% endblock %}
+{% block scripts %}
+<script>initTransactionsPage();</script>
+{% endblock %}

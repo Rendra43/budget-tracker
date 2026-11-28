@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Aset — Budget Tracker{% endblock %}
+{% block content %}
+
+<!-- ═══ RINGKASAN ASET ═══ -->
+<section class="summary-grid">
+    <div class="card summary-card-wide card-gradient">
+        <div class="summary-label">Total Nilai Aset</div>
+        <div class="summary-value" id="totalAssetValue">Rp 0</div>
+        <div class="summary-sub" id="totalAssetProfit">Profit: Rp 0</div>
+    </div>
+    <div class="card">
+        <div class="summary-label">Total Hutang CC</div>
+        <div class="summary-value expense" id="totalCCDebt">Rp 0</div>
+    </div>
+    <div class="card">
+        <div class="summary-label">Sisa Pokok KPR</div>
+        <div class="summary-value expense" id="totalLoanPrincipal">Rp 0</div>
+    </div>
+</section>
+
+<!-- ═══ TAB ═══ -->
+<section class="section">
+    <div class="filter-bar" id="assetTabs">
+        <button class="chip active" data-tab="assets">🥇 Aset</button>
+        <button class="chip" data-tab="cc">💳 Kartu Kredit</button>
+        <button class="chip" data-tab="loans">🏠 KPR</button>
+    </div>
+</section>
+
+<!-- ═══ KONTEN: ASET ═══ -->
+<section class="section" id="tabAssets">
+    <div class="section-head">
+        <h2>Daftar Aset</h2>
+        <button class="btn-link" id="btnAddAsset">+ Aset</button>
+    </div>
+    <div id="assetList">
+        <div class="skeleton skeleton-card"></div>
+    </div>
+</section>
+
+<!-- ═══ KONTEN: KARTU KREDIT ═══ -->
+<section class="section hidden" id="tabCC">
+    <div class="section-head">
+        <h2>Daftar Kartu Kredit</h2>
+        <button class="btn-link" id="btnAddCC">+ Kartu</button>
+    </div>
+    <div id="ccList">
+        <div class="skeleton skeleton-card"></div>
+    </div>
+</section>
+
+<!-- ═══ KONTEN: KPR ═══ -->
+<section class="section hidden" id="tabLoans">
+    <div class="section-head">
+        <h2>Daftar KPR & Cicilan</h2>
+        <button class="btn-link" id="btnAddLoan">+ Pinjaman</button>
+    </div>
+    <div id="loanList">
+        <div class="skeleton skeleton-card"></div>
+    </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script>initAssetsPage();</script>
+{% endblock %}

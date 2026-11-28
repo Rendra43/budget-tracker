@@ -1,0 +1,8 @@
+APP_NAME = "Budget Tracker"
+APP_VERSION = "2.0.0"
+APP_BUILD_DATE = "2025-01-01"
+AUTHOR = "Nama Kamu"
+EMAIL = "email@kamu.com"
+COPYRIGHT = "© 2025 Budget Tracker"
+DESCRIPTION = "Aplikasi pencatatan keuangan pribadi untuk Android"
+PACKAGE_NAME = "com.budgettracker.app"

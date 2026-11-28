@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#667eea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>{% block title %}Budget Tracker{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='chart.min.js') }}"></script>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="app-header" id="appHeader">
+    <div class="header-left">
+        <h1 class="app-title">💰 Budget Tracker</h1>
+    </div>
+    <div class="header-right">
+        <button class="icon-btn" id="btnThemeToggle" title="Mode gelap/terang">
+            <span id="themeIcon">🌙</span>
+        </button>
+    </div>
+</header>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main class="app-main" id="appMain">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ═══ BOTTOM NAVIGATION ═══ -->
+<nav class="bottom-nav" id="bottomNav">
+    <a href="/" class="nav-item" data-page="index">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Beranda</span>
+    </a>
+    <a href="/transactions" class="nav-item" data-page="transactions">
+        <span class="nav-icon">💸</span>
+        <span class="nav-label">Transaksi</span>
+    </a>
+    <a href="/assets" class="nav-item" data-page="assets">
+        <span class="nav-icon">💼</span>
+        <span class="nav-label">Aset</span>
+    </a>
+    <a href="/reports" class="nav-item" data-page="reports">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Laporan</span>
+    </a>
+    <a href="/settings" class="nav-item" data-page="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Setelan</span>
+    </a>
+</nav>
+
+<!-- ═══ MODAL CONTAINER ═══ -->
+<div id="modalRoot"></div>
+
+<!-- ═══ TOAST CONTAINER ═══ -->
+<div id="toastRoot"></div>
+
+<!-- ═══ CONFIRM DIALOG ═══ -->
+<div id="confirmRoot"></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
