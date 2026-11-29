@@ -1,22 +1,20 @@
 # Shipit OS generated buildozer.spec
-# Edit title / package.name / requirements as needed, then re-run shipit.
-
 [app]
 
 # (str) Title of your application
-title = Hp
+title = Budget Tracker
 
 # (str) Package name
-package.name = hp
+package.name = budgettracker
 
 # (str) Package domain (needed for android/ios packaging)
-package.domain = org.shipit
+package.domain = com.rendra43
 
 # (str) Source code where the main.py live
 source.dir = .
 
 # (list) Source files to include
-source.include_exts = py,png,jpg,jpeg,kv,atlas,ttf,txt,json,html,js,css,mp3,wav,ogg,gif,xml
+source.include_exts = py,png,jpg,jpeg,kv,atlas,ttf,txt,json,html,js,css,mp3,wav,ogg,gif,xml,db
 
 # (list) Source files to exclude
 source.exclude_exts = spec,pyc,pyo
@@ -25,10 +23,10 @@ source.exclude_exts = spec,pyc,pyo
 source.exclude_dirs = tests, bin, venv, .venv, .git, .github, dist, build, __pycache__
 
 # (str) Application versioning
-version = 0.1.0
+version = 1.0.0
 
 # (list) Application requirements (comma separated)
-requirements = python3,kivy
+requirements = python3,kivy,flask,flask-sqlalchemy,sqlalchemy,werkzeug,pyjnius,android
 
 # (str) Supported orientation
 orientation = portrait
@@ -44,11 +42,9 @@ android.api = 33
 android.minapi = 24
 android.ndk = 25b
 android.accept_sdk_license = True
-android.archs = arm64-v8a, armeabi-v7a
+android.archs = arm64-v8a
 android.logcat_filters = *:S python:D
-
-# Detected entry: app_android.py
-# Buildozer looks for main.py by default. Rename your entry to main.py or adjust source.dir / your app layout.
+android.permissions = INTERNET
 
 #------------------------------------------------------------------------------
 # Buildozer settings
